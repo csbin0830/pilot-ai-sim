@@ -1,0 +1,7 @@
+KakaoTalk*
+*.jpg
+*.png
+.git
+.git*
+node_modules
+serve.ps1

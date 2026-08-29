@@ -1,0 +1,125 @@
+:root {
+  --cockpit: #0b0d10;
+  --cyan: #6ee0ff;
+  --green: #3dff6a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 20%, #1c222a 0%, var(--cockpit) 60%);
+  color: #f2f4f6;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+}
+
+.hub {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 32px 16px;
+}
+
+.hub-header {
+  text-align: center;
+}
+
+.hub-kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--cyan);
+}
+
+.hub-header h1 {
+  margin: 0;
+  font-size: clamp(22px, 4vw, 34px);
+  letter-spacing: 0.14em;
+}
+
+.hub-sub {
+  margin: 10px 0 0;
+  color: #9aa3ad;
+  font-size: 14px;
+}
+
+.card-grid {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.sim-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: linear-gradient(180deg, #2a2e34 0%, #1a1c20 40%, #14161a 100%);
+  border: 1px solid #4a4e54;
+  border-radius: 16px;
+  padding: 22px 20px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.sim-card:hover,
+.sim-card:focus-visible {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.sim-num {
+  display: block;
+  font-family: Consolas, "Courier New", monospace;
+  color: var(--green);
+  letter-spacing: 0.16em;
+  margin-bottom: 10px;
+}
+
+.sim-card h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+
+.sim-card p {
+  margin: 6px 0 12px;
+  color: #9aa3ad;
+  font-size: 13px;
+}
+
+.sim-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #c5c9ce;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.hub-note {
+  margin: 0;
+  max-width: 720px;
+  text-align: center;
+  font-size: 12px;
+  color: #7a818a;
+}
+
+@media (max-width: 860px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+  }
+}

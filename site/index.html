@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MATB Aircraft Monitor Simulations</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="hub">
+      <header class="hub-header">
+        <p class="hub-kicker">EDUCATIONAL SIMULATION</p>
+        <h1>MATB AIRCRAFT MONITOR</h1>
+        <p class="hub-sub">고도 · 엔진 · 기상 레이더 모니터링 태스크</p>
+      </header>
+
+      <nav class="card-grid" aria-label="시뮬레이션 선택">
+        <a class="sim-card" href="altitude/index.html">
+          <span class="sim-num">01</span>
+          <h2>ALTITUDE MONITOR</h2>
+          <p>고도 모니터</p>
+          <ul>
+            <li>LED 고도 표시 / km·m 전환</li>
+            <li>150 m 이하 자동 m 모드</li>
+            <li>저고도 CAUTION / WARNING</li>
+          </ul>
+        </a>
+        <a class="sim-card" href="engine/index.html">
+          <span class="sim-num">02</span>
+          <h2>ENGINE MONITOR</h2>
+          <p>엔진 상태 모니터</p>
+          <ul>
+            <li>N1 · EGT · OIL · FUEL · TEMP · VIB</li>
+            <li>6개 게이지 동시 감시</li>
+            <li>수치 기반 경고 트리거</li>
+          </ul>
+        </a>
+        <a class="sim-card" href="weather/index.html">
+          <span class="sim-num">03</span>
+          <h2>WEATHER / WIND RADAR</h2>
+          <p>날씨 및 풍향 레이더</p>
+          <ul>
+            <li>원형 레이더 + Sweep</li>
+            <li>풍향 · 풍속 · 날씨 상태</li>
+            <li>HIGH WIND / WEATHER WARNING</li>
+          </ul>
+        </a>
+      </nav>
+
+      <p class="hub-note">
+        index.html 파일을 더블클릭하면 바로 실행됩니다. 서버가 필요 없습니다.
+        교육용 시뮬레이션이며 실제 항공기 제어 시스템이 아닙니다.
+      </p>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>03. Weather / Wind Radar — MATB Simulation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="sim-nav" aria-label="시뮬레이션 선택">
+      <a href="../index.html">MATB SIM</a>
+      <a href="../altitude/index.html">01 ALTITUDE</a>
+      <a href="../engine/index.html">02 ENGINE</a>
+      <a href="./index.html" class="current">03 WEATHER</a>
+    </nav>
+
+    <main class="app">
+      <div id="alert-stack" class="alert-stack" aria-live="assertive"></div>
+
+      <section class="instrument" aria-label="Weather / Wind Radar">
+        <span class="screw screw-tl" aria-hidden="true"></span>
+        <span class="screw screw-tr" aria-hidden="true"></span>
+        <span class="screw screw-bl" aria-hidden="true"></span>
+        <span class="screw screw-br" aria-hidden="true"></span>
+
+        <header class="instrument-header">
+          <h1>WEATHER / WIND RADAR</h1>
+        </header>
+
+        <div class="radar-layout">
+          <div class="radar-col">
+            <div class="radar-frame">
+              <canvas id="radar" width="420" height="420" aria-label="날씨 레이더 화면"></canvas>
+            </div>
+            <div class="bottom-status">
+              <div class="mini-box">
+                <div class="box-label">RANGE</div>
+                <div id="range-value" class="mini-value">40 km</div>
+              </div>
+              <div class="mini-box">
+                <div class="box-label">RADAR</div>
+                <div id="radar-status" class="mini-value">ACTIVE</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="side-col">
+            <div class="side-box">
+              <div class="box-label cyan">WIND DIRECTION</div>
+              <div id="wind-dir-value" class="side-value cyan">270°</div>
+              <div class="wind-arrow-wrap">
+                <svg id="wind-arrow" class="wind-arrow" viewBox="0 0 48 24" aria-hidden="true">
+                  <path
+                    d="M2 12h36M30 4l14 8-14 8"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div class="side-box">
+              <div class="box-label cyan">WIND SPEED</div>
+              <div id="wind-speed-value" class="side-value cyan">25 kt</div>
+            </div>
+            <div class="side-box">
+              <div class="box-label">WEATHER</div>
+              <div id="weather-value" class="side-value amber">MODERATE</div>
+              <div id="weather-icon" class="weather-icon" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="box status-box">
+          <div class="box-label">SYSTEM STATUS</div>
+          <div id="status-text" class="status-text status-normal">NORMAL</div>
+        </div>
+      </section>
+
+      <section class="test-panel" aria-label="레이더 테스트 컨트롤">
+        <div class="test-title">TEST CONTROLS</div>
+        <div class="control-grid">
+          <div class="control-group">
+            <span>WIND DIRECTION</span>
+            <div class="btn-row">
+              <button type="button" id="dir-dec">−10°</button>
+              <button type="button" id="dir-inc">+10°</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span>WIND SPEED</span>
+            <div class="btn-row">
+              <button type="button" id="spd-dec">−5 kt</button>
+              <button type="button" id="spd-inc">+5 kt</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span>WEATHER</span>
+            <div class="btn-row">
+              <button type="button" class="wx-btn" data-wx="LIGHT">LIGHT</button>
+              <button type="button" class="wx-btn on" data-wx="MODERATE">MODERATE</button>
+              <button type="button" class="wx-btn" data-wx="HEAVY">HEAVY</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span>RANGE</span>
+            <div class="btn-row">
+              <button type="button" class="range-btn" data-range="10">10 km</button>
+              <button type="button" class="range-btn" data-range="20">20 km</button>
+              <button type="button" class="range-btn on" data-range="40">40 km</button>
+              <button type="button" class="range-btn" data-range="80">80 km</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span>RADAR</span>
+            <div class="btn-row">
+              <button type="button" class="radar-btn on" data-mode="ACTIVE">ACTIVE</button>
+              <button type="button" class="radar-btn" data-mode="STANDBY">STANDBY</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="sim-note">
+        교육용 MATB 스타일 시뮬레이션입니다. 실제 항공기 기상 레이더를 제어하는 시스템이 아닙니다.
+      </p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,1 +1,197 @@
-<h1>Hello World</h1>
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MATB Aircraft Monitor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="cockpit-header">
+      <div>
+        <p class="hub-kicker">EDUCATIONAL SIMULATION</p>
+        <h1>MATB AIRCRAFT MONITOR</h1>
+      </div>
+      <div class="master-box">
+        <div class="box-label">MASTER STATUS</div>
+        <div id="master-status" class="status-text status-normal">NORMAL</div>
+      </div>
+    </header>
+
+    <main class="cockpit">
+      <div class="col col-alt">
+        <div id="alt-alerts" class="alert-stack" aria-live="assertive"></div>
+        <section class="instrument" aria-label="Altitude Monitor">
+          <span class="screw screw-tl" aria-hidden="true"></span>
+          <span class="screw screw-tr" aria-hidden="true"></span>
+          <span class="screw screw-bl" aria-hidden="true"></span>
+          <span class="screw screw-br" aria-hidden="true"></span>
+          <header class="instrument-header"><h2>ALTITUDE MONITOR</h2></header>
+          <div class="top-row">
+            <div class="box led-box">
+              <div class="led-screen" aria-live="polite" aria-atomic="true">
+                <div id="led-digits" class="led-digits"></div>
+                <span id="led-unit" class="led-unit">m</span>
+              </div>
+            </div>
+            <div class="box unit-box">
+              <div class="box-label">UNIT</div>
+              <div class="unit-col" role="group" aria-label="고도 단위">
+                <button type="button" id="btn-km" class="unit-btn" aria-pressed="false">km</button>
+                <button type="button" id="btn-m" class="unit-btn on" aria-pressed="true">m</button>
+              </div>
+            </div>
+          </div>
+          <div class="box data-box">
+            <table class="data-table">
+              <tbody>
+                <tr><th scope="row">ALTITUDE</th><td id="row-altitude" class="val-red">1000 m</td></tr>
+                <tr><th scope="row">VERTICAL SPEED</th><td id="row-vs" class="val-green">+0 m/s</td></tr>
+                <tr><th scope="row">ALTITUDE LIMIT</th><td id="row-limit" class="val-amber">150 m</td></tr>
+                <tr><th scope="row">UNIT STATUS</th><td id="row-unit" class="val-green">M</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="box status-box" id="alt-status-box">
+            <div class="box-label">SYSTEM STATUS</div>
+            <div id="alt-status-text" class="status-text status-normal">NORMAL</div>
+            <div id="alt-status-detail" class="status-detail"></div>
+          </div>
+          <div class="box adjust-box">
+            <div class="box-label">ALTITUDE ADJUST</div>
+            <div class="adjust-row">
+              <button type="button" id="btn-inc" class="adjust-btn">+10 m</button>
+              <button type="button" id="btn-dec" class="adjust-btn">−10 m</button>
+            </div>
+          </div>
+        </section>
+        <section class="test-panel">
+          <div class="test-title">TEST INPUT</div>
+          <div class="test-row">
+            <label class="test-label" for="altitude-input">Altitude</label>
+            <input id="altitude-input" class="test-input" type="number" min="0" max="99999" step="1" value="1000" />
+            <span class="test-unit">m</span>
+            <button type="button" id="btn-apply" class="test-apply">APPLY</button>
+          </div>
+        </section>
+      </div>
+
+      <div class="col col-eng">
+        <div id="eng-alerts" class="alert-stack" aria-live="assertive"></div>
+        <section class="instrument" aria-label="Engine Monitor">
+          <span class="screw screw-tl" aria-hidden="true"></span>
+          <span class="screw screw-tr" aria-hidden="true"></span>
+          <span class="screw screw-bl" aria-hidden="true"></span>
+          <span class="screw screw-br" aria-hidden="true"></span>
+          <header class="instrument-header"><h2>ENGINE MONITOR</h2></header>
+          <div id="eng-param-list" class="param-list"></div>
+          <div class="box status-box">
+            <div class="box-label">SYSTEM STATUS</div>
+            <div id="eng-status-text" class="status-text status-normal">NORMAL</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="col col-wx">
+        <div id="wx-alerts" class="alert-stack" aria-live="assertive"></div>
+        <section class="instrument" aria-label="Weather / Wind Radar">
+          <span class="screw screw-tl" aria-hidden="true"></span>
+          <span class="screw screw-tr" aria-hidden="true"></span>
+          <span class="screw screw-bl" aria-hidden="true"></span>
+          <span class="screw screw-br" aria-hidden="true"></span>
+          <header class="instrument-header"><h2>WEATHER / WIND RADAR</h2></header>
+          <div class="radar-layout">
+            <div class="radar-col">
+              <div class="radar-frame">
+                <canvas id="radar" width="420" height="420" aria-label="날씨 레이더 화면"></canvas>
+              </div>
+              <div class="bottom-status">
+                <div class="mini-box">
+                  <div class="box-label">RANGE</div>
+                  <div id="range-value" class="mini-value">40 km</div>
+                </div>
+                <div class="mini-box">
+                  <div class="box-label">RADAR</div>
+                  <div id="radar-status" class="mini-value">ACTIVE</div>
+                </div>
+              </div>
+            </div>
+            <div class="side-col">
+              <div class="side-box">
+                <div class="box-label cyan">WIND DIRECTION</div>
+                <div id="wind-dir-value" class="side-value cyan">270°</div>
+                <div class="wind-arrow-wrap">
+                  <svg id="wind-arrow" class="wind-arrow" viewBox="0 0 48 24" aria-hidden="true">
+                    <path d="M2 12h36M30 4l14 8-14 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="side-box">
+                <div class="box-label cyan">WIND SPEED</div>
+                <div id="wind-speed-value" class="side-value cyan">25 kt</div>
+              </div>
+              <div class="side-box">
+                <div class="box-label">WEATHER</div>
+                <div id="weather-value" class="side-value amber">MODERATE</div>
+                <div id="weather-icon" class="weather-icon" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <div class="box status-box">
+            <div class="box-label">SYSTEM STATUS</div>
+            <div id="wx-status-text" class="status-text status-caution">CAUTION</div>
+          </div>
+        </section>
+        <section class="test-panel">
+          <div class="test-title">TEST CONTROLS</div>
+          <div class="control-grid">
+            <div class="control-group">
+              <span>WIND DIRECTION</span>
+              <div class="btn-row">
+                <button type="button" id="dir-dec">−10°</button>
+                <button type="button" id="dir-inc">+10°</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span>WIND SPEED</span>
+              <div class="btn-row">
+                <button type="button" id="spd-dec">−5 kt</button>
+                <button type="button" id="spd-inc">+5 kt</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span>WEATHER</span>
+              <div class="btn-row">
+                <button type="button" class="wx-btn" data-wx="LIGHT">LIGHT</button>
+                <button type="button" class="wx-btn on" data-wx="MODERATE">MODERATE</button>
+                <button type="button" class="wx-btn" data-wx="HEAVY">HEAVY</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span>RANGE</span>
+              <div class="btn-row">
+                <button type="button" class="range-btn" data-range="10">10 km</button>
+                <button type="button" class="range-btn" data-range="20">20 km</button>
+                <button type="button" class="range-btn on" data-range="40">40 km</button>
+                <button type="button" class="range-btn" data-range="80">80 km</button>
+              </div>
+            </div>
+            <div class="control-group">
+              <span>RADAR</span>
+              <div class="btn-row">
+                <button type="button" class="radar-btn on" data-mode="ACTIVE">ACTIVE</button>
+                <button type="button" class="radar-btn" data-mode="STANDBY">STANDBY</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <p class="sim-note">
+      index.html을 더블클릭하면 세 계기판이 한 화면에 표시됩니다. 서버가 필요 없습니다.
+      교육용 MATB 시뮬레이션이며 실제 항공기 제어 시스템이 아닙니다.
+    </p>
+    <script src="script.js"></script>
+  </body>
+</html>

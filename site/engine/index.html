@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>02. Engine Monitor — MATB Simulation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="sim-nav" aria-label="시뮬레이션 선택">
+      <a href="../index.html">MATB SIM</a>
+      <a href="../altitude/index.html">01 ALTITUDE</a>
+      <a href="./index.html" class="current">02 ENGINE</a>
+      <a href="../weather/index.html">03 WEATHER</a>
+    </nav>
+
+    <main class="app">
+      <div id="alert-stack" class="alert-stack" aria-live="assertive"></div>
+
+      <section class="instrument" aria-label="Engine Monitor">
+        <span class="screw screw-tl" aria-hidden="true"></span>
+        <span class="screw screw-tr" aria-hidden="true"></span>
+        <span class="screw screw-bl" aria-hidden="true"></span>
+        <span class="screw screw-br" aria-hidden="true"></span>
+
+        <header class="instrument-header">
+          <h1>ENGINE MONITOR</h1>
+        </header>
+
+        <div id="param-list" class="param-list"></div>
+
+        <div class="box status-box" id="status-box">
+          <div class="box-label">SYSTEM STATUS</div>
+          <div id="status-text" class="status-text status-normal">NORMAL</div>
+        </div>
+      </section>
+
+      <p class="sim-note">
+        교육용 MATB 스타일 시뮬레이션입니다. 실제 항공기 엔진을 제어하는 시스템이 아닙니다.
+        한 수치를 바꾼 뒤에도 나머지 5개 게이지를 함께 확인하세요.
+      </p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

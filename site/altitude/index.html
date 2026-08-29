@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01. Altitude Monitor — MATB Simulation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="sim-nav" aria-label="시뮬레이션 선택">
+      <a href="../index.html">MATB SIM</a>
+      <a href="./index.html" class="current">01 ALTITUDE</a>
+      <a href="../engine/index.html">02 ENGINE</a>
+      <a href="../weather/index.html">03 WEATHER</a>
+    </nav>
+
+    <main class="app">
+      <div id="alert-stack" class="alert-stack" aria-live="assertive"></div>
+
+      <section class="instrument" aria-label="Altitude Monitor">
+        <span class="screw screw-tl" aria-hidden="true"></span>
+        <span class="screw screw-tr" aria-hidden="true"></span>
+        <span class="screw screw-bl" aria-hidden="true"></span>
+        <span class="screw screw-br" aria-hidden="true"></span>
+
+        <header class="instrument-header">
+          <h1>ALTITUDE MONITOR</h1>
+        </header>
+
+        <div class="top-row">
+          <div class="box led-box">
+            <div class="led-screen" aria-live="polite" aria-atomic="true">
+              <div id="led-digits" class="led-digits"></div>
+              <span id="led-unit" class="led-unit">m</span>
+            </div>
+          </div>
+
+          <div class="box unit-box">
+            <div class="box-label">UNIT</div>
+            <div class="unit-col" role="group" aria-label="고도 단위">
+              <button type="button" id="btn-km" class="unit-btn" aria-pressed="false">
+                km
+              </button>
+              <button type="button" id="btn-m" class="unit-btn on" aria-pressed="true">
+                m
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="box data-box">
+          <table class="data-table">
+            <tbody>
+              <tr>
+                <th scope="row">ALTITUDE</th>
+                <td id="row-altitude" class="val-red">1000 m</td>
+              </tr>
+              <tr>
+                <th scope="row">VERTICAL SPEED</th>
+                <td id="row-vs" class="val-green">+0 m/s</td>
+              </tr>
+              <tr>
+                <th scope="row">ALTITUDE LIMIT</th>
+                <td id="row-limit" class="val-amber">150 m</td>
+              </tr>
+              <tr>
+                <th scope="row">UNIT STATUS</th>
+                <td id="row-unit" class="val-green">M</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="box status-box" id="status-box">
+          <div class="box-label">SYSTEM STATUS</div>
+          <div id="status-text" class="status-text status-normal">NORMAL</div>
+          <div id="status-detail" class="status-detail"></div>
+        </div>
+
+        <div class="box adjust-box">
+          <div class="box-label">ALTITUDE ADJUST</div>
+          <div class="adjust-row" role="group" aria-label="고도 조절">
+            <button type="button" id="btn-inc" class="adjust-btn">+10 m</button>
+            <button type="button" id="btn-dec" class="adjust-btn">−10 m</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="test-panel" aria-label="테스트용 고도 입력">
+        <div class="test-title">TEST INPUT</div>
+        <div class="test-row">
+          <label class="test-label" for="altitude-input">Altitude</label>
+          <input
+            id="altitude-input"
+            class="test-input"
+            type="number"
+            min="0"
+            max="99999"
+            step="1"
+            value="1000"
+          />
+          <span class="test-unit">m</span>
+          <button type="button" id="btn-apply" class="test-apply">APPLY</button>
+        </div>
+        <p class="test-hint">150 입력 시 m 모드 + LOW ALTITUDE, 100 이하 시 ALTITUDE WARNING</p>
+      </section>
+
+      <p class="sim-note">
+        교육용 MATB 스타일 시뮬레이션입니다. 실제 항공기 제어 시스템이 아닙니다.
+      </p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
